@@ -17,7 +17,7 @@
     typedef struct chieftain
     {
         valhalla_t *valhalla;   /* Referência para valhalla.  */
-        int table_position;
+        unsigned int table_position;
         sem_t table_sem;
         pthread_mutex_t mutex;
         pthread_mutex_t *mutex_table;

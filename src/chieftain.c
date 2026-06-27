@@ -8,7 +8,7 @@ void chieftain_init(chieftain_t *self, valhalla_t *valhalla)
     /* TODO: Adicionar código aqui se necessário! */
  
     self->valhalla = valhalla;
-    self->table_position = -1;
+    self->table_position = 0;
     self->mutex_table = malloc(sizeof(pthread_mutex_t) * config.table_size);
     sem_init(&self->table_sem, 0, config.table_size);
     pthread_mutex_init(&self->mutex, NULL);
@@ -21,8 +21,8 @@ int chieftain_acquire_seat_plates(chieftain_t *self, int berserker)
 {
     sem_wait(&self->table_sem);
     pthread_mutex_lock(&self->mutex);
-    self->table_position = (self->table_position + 1) % config.table_size;
     int pos = self->table_position;
+    self->table_position = (self->table_position + 2) % config.table_size;
     pthread_mutex_unlock(&self->mutex);
     pthread_mutex_lock(&self->mutex_table[pos]);
     pthread_mutex_lock(&self->mutex_table[(pos + 1) % config.table_size]);
